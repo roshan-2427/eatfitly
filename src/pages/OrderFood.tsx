@@ -1,0 +1,366 @@
+ import { useEffect, useState } from 'react';
+ import { useNavigate } from 'react-router-dom';
+ import { useUser } from '@/context/UserContext';
+ import Logo from '@/components/Logo';
+ import ProgressSteps from '@/components/ProgressSteps';
+ import { Button } from '@/components/ui/button';
+ import { Card, CardContent } from '@/components/ui/card';
+ import { Input } from '@/components/ui/input';
+ import { Badge } from '@/components/ui/badge';
+ import { toast } from '@/components/ui/sonner';
+ import { Plus, Minus, ShoppingCart, Trash2, Flame, Check, Truck, MapPin } from 'lucide-react';
+ import { cn } from '@/lib/utils';
+ 
+ const foodItems = [
+   { id: '1', name: 'Grilled Chicken Breast', price: 12.99, calories: 280, image: '🍗', category: 'Protein', tags: ['high-protein', 'low-carb'] },
+   { id: '2', name: 'Quinoa Power Bowl', price: 10.99, calories: 420, image: '🥗', category: 'Bowls', tags: ['vegan', 'high-fiber'] },
+   { id: '3', name: 'Salmon & Vegetables', price: 15.99, calories: 380, image: '🐟', category: 'Protein', tags: ['omega-3', 'keto'] },
+   { id: '4', name: 'Greek Yogurt Parfait', price: 7.99, calories: 220, image: '🍨', category: 'Snacks', tags: ['breakfast', 'protein'] },
+   { id: '5', name: 'Lean Beef Steak', price: 18.99, calories: 450, image: '🥩', category: 'Protein', tags: ['high-protein', 'iron'] },
+   { id: '6', name: 'Mixed Green Salad', price: 8.99, calories: 150, image: '🥬', category: 'Salads', tags: ['low-cal', 'vegan'] },
+   { id: '7', name: 'Brown Rice & Chicken', price: 11.99, calories: 520, image: '🍚', category: 'Bowls', tags: ['meal-prep', 'balanced'] },
+   { id: '8', name: 'Protein Smoothie', price: 6.99, calories: 320, image: '🥤', category: 'Drinks', tags: ['post-workout', 'protein'] },
+   { id: '9', name: 'Avocado Toast', price: 9.99, calories: 350, image: '🥑', category: 'Breakfast', tags: ['healthy-fats', 'fiber'] },
+   { id: '10', name: 'Egg White Omelette', price: 8.99, calories: 180, image: '🍳', category: 'Breakfast', tags: ['low-cal', 'protein'] },
+   { id: '11', name: 'Sweet Potato Bowl', price: 9.99, calories: 380, image: '🍠', category: 'Bowls', tags: ['complex-carbs', 'vegan'] },
+   { id: '12', name: 'Grilled Fish Tacos', price: 13.99, calories: 420, image: '🌮', category: 'Mains', tags: ['omega-3', 'balanced'] },
+ ];
+ 
+ const categories = ['All', 'Protein', 'Bowls', 'Salads', 'Breakfast', 'Snacks', 'Drinks', 'Mains'];
+ 
+ const OrderFood = () => {
+   const navigate = useNavigate();
+   const { userDetails, dietPlan, cart, addToCart, removeFromCart, updateQuantity, clearCart } = useUser();
+   const [selectedCategory, setSelectedCategory] = useState('All');
+   const [showCart, setShowCart] = useState(false);
+   const [address, setAddress] = useState('');
+   const [orderPlaced, setOrderPlaced] = useState(false);
+ 
+   useEffect(() => {
+     if (!userDetails || !dietPlan) {
+       navigate('/');
+     }
+   }, [userDetails, dietPlan, navigate]);
+ 
+   const filteredItems = selectedCategory === 'All'
+     ? foodItems
+     : foodItems.filter(item => item.category === selectedCategory);
+ 
+   const cartTotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+   const cartCalories = cart.reduce((sum, item) => sum + item.calories * item.quantity, 0);
+   const cartItemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+ 
+   const handlePlaceOrder = () => {
+     if (cart.length === 0) {
+       toast.error('Your cart is empty!');
+       return;
+     }
+     if (!address.trim()) {
+       toast.error('Please enter your delivery address');
+       return;
+     }
+     setOrderPlaced(true);
+     toast.success('Order placed successfully!');
+   };
+ 
+   if (!dietPlan) return null;
+ 
+   if (orderPlaced) {
+     return (
+       <div className="min-h-screen bg-background flex items-center justify-center p-4">
+         <Card className="glass-card border-2 border-primary/20 shadow-energy-lg max-w-md w-full animate-scale-up">
+           <CardContent className="p-8 text-center space-y-6">
+             <div className="w-24 h-24 bg-success/10 rounded-full mx-auto flex items-center justify-center animate-pulse-glow">
+               <Check size={48} className="text-success" />
+             </div>
+             <h1 className="font-display text-3xl font-bold">Order Confirmed!</h1>
+             <p className="text-muted-foreground">
+               Your healthy meals are being prepared and will be delivered to your doorstep soon.
+             </p>
+             <div className="bg-muted/30 rounded-xl p-4 space-y-2">
+               <div className="flex items-center justify-between text-sm">
+                 <span className="text-muted-foreground">Items</span>
+                 <span className="font-medium">{cartItemCount}</span>
+               </div>
+               <div className="flex items-center justify-between text-sm">
+                 <span className="text-muted-foreground">Total Calories</span>
+                 <span className="font-medium">{cartCalories} kcal</span>
+               </div>
+               <div className="flex items-center justify-between">
+                 <span className="font-medium">Total</span>
+                 <span className="font-bold text-primary text-xl">${cartTotal.toFixed(2)}</span>
+               </div>
+             </div>
+             <div className="flex items-center gap-2 text-sm text-muted-foreground">
+               <Truck className="text-primary" />
+               <span>Estimated delivery: 30-45 minutes</span>
+             </div>
+             <Button
+               onClick={() => {
+                 clearCart();
+                 setOrderPlaced(false);
+                 navigate('/');
+               }}
+               className="w-full shadow-energy"
+             >
+               Back to Home
+             </Button>
+           </CardContent>
+         </Card>
+       </div>
+     );
+   }
+ 
+   return (
+     <div className="min-h-screen bg-background relative overflow-hidden">
+       {/* Background Elements */}
+       <div className="absolute inset-0 overflow-hidden pointer-events-none">
+         <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary/20 rounded-full blur-3xl animate-float" />
+         <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }} />
+       </div>
+ 
+       {/* Header */}
+       <header className="relative z-10 flex items-center justify-between p-6 lg:px-12">
+         <Logo size="md" />
+         <button
+           onClick={() => setShowCart(!showCart)}
+           className="relative p-3 rounded-xl bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-all duration-300"
+         >
+           <ShoppingCart size={24} />
+           {cartItemCount > 0 && (
+             <span className="absolute -top-1 -right-1 w-6 h-6 bg-primary text-primary-foreground text-xs font-bold rounded-full flex items-center justify-center animate-scale-up">
+               {cartItemCount}
+             </span>
+           )}
+         </button>
+       </header>
+ 
+       {/* Progress */}
+       <ProgressSteps currentStep={3} steps={['Details', 'BMI Result', 'Diet Plan', 'Order Food']} />
+ 
+       {/* Main Content */}
+       <main className="relative z-10 px-4 py-8">
+         <div className="max-w-7xl mx-auto">
+           <div className="flex flex-col lg:flex-row gap-8">
+             {/* Food Menu */}
+             <div className="flex-grow">
+               {/* Header */}
+               <div className="mb-6 animate-fade-up">
+                 <h1 className="font-display text-3xl font-bold mb-2">Order Healthy Meals</h1>
+                 <p className="text-muted-foreground">
+                   Fresh, nutritious meals prepared by our cloud kitchen and delivered to you
+                 </p>
+                 <div className="flex items-center gap-2 mt-2 text-sm">
+                   <Flame className="text-primary" size={16} />
+                   <span>Your daily target: <strong>{dietPlan.dailyCalories} kcal</strong></span>
+                 </div>
+               </div>
+ 
+               {/* Categories */}
+               <div className="flex gap-2 overflow-x-auto pb-4 mb-6 animate-fade-up" style={{ animationDelay: '100ms' }}>
+                 {categories.map((category) => (
+                   <button
+                     key={category}
+                     onClick={() => setSelectedCategory(category)}
+                     className={cn(
+                       'px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-300',
+                       selectedCategory === category
+                         ? 'bg-primary text-primary-foreground shadow-energy'
+                         : 'bg-muted hover:bg-muted/80'
+                     )}
+                   >
+                     {category}
+                   </button>
+                 ))}
+               </div>
+ 
+               {/* Food Grid */}
+               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                 {filteredItems.map((item, index) => {
+                   const inCart = cart.find((c) => c.id === item.id);
+                   return (
+                     <Card
+                       key={item.id}
+                       className="glass-card border-2 border-primary/10 hover:border-primary/30 transition-all duration-300 hover-lift overflow-hidden animate-fade-up"
+                       style={{ animationDelay: `${index * 50}ms` }}
+                     >
+                       <CardContent className="p-4">
+                         <div className="flex items-start gap-4">
+                           <div className="w-16 h-16 rounded-xl bg-muted flex items-center justify-center text-4xl">
+                             {item.image}
+                           </div>
+                           <div className="flex-grow">
+                             <h3 className="font-semibold text-base leading-tight">{item.name}</h3>
+                             <div className="flex items-center gap-2 mt-1">
+                               <span className="text-xs text-muted-foreground flex items-center gap-1">
+                                 <Flame size={12} /> {item.calories} kcal
+                               </span>
+                             </div>
+                             <div className="flex flex-wrap gap-1 mt-2">
+                               {item.tags.slice(0, 2).map((tag) => (
+                                 <Badge key={tag} variant="secondary" className="text-[10px] px-2 py-0">
+                                   {tag}
+                                 </Badge>
+                               ))}
+                             </div>
+                           </div>
+                         </div>
+                         <div className="flex items-center justify-between mt-4 pt-3 border-t border-border/50">
+                           <span className="font-bold text-lg">${item.price}</span>
+                           {inCart ? (
+                             <div className="flex items-center gap-2">
+                               <button
+                                 onClick={() => updateQuantity(item.id, inCart.quantity - 1)}
+                                 className="w-8 h-8 rounded-full bg-muted flex items-center justify-center hover:bg-muted/80 transition-colors"
+                               >
+                                 <Minus size={16} />
+                               </button>
+                               <span className="w-8 text-center font-semibold">{inCart.quantity}</span>
+                               <button
+                                 onClick={() => updateQuantity(item.id, inCart.quantity + 1)}
+                                 className="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center hover:bg-primary/90 transition-colors"
+                               >
+                                 <Plus size={16} />
+                               </button>
+                             </div>
+                           ) : (
+                             <Button
+                               size="sm"
+                               onClick={() => addToCart({ ...item })}
+                               className="shadow-energy"
+                             >
+                               <Plus size={16} className="mr-1" /> Add
+                             </Button>
+                           )}
+                         </div>
+                       </CardContent>
+                     </Card>
+                   );
+                 })}
+               </div>
+             </div>
+ 
+             {/* Cart Sidebar */}
+             <div className={cn(
+               'fixed lg:relative inset-y-0 right-0 w-full max-w-md lg:w-96 bg-background lg:bg-transparent z-50 transition-transform duration-300 lg:transform-none',
+               showCart ? 'translate-x-0' : 'translate-x-full lg:translate-x-0'
+             )}>
+               <Card className="h-full lg:sticky lg:top-4 glass-card border-2 border-primary/20 shadow-energy-lg overflow-hidden">
+                 <div className="p-6 border-b border-border/50 flex items-center justify-between">
+                   <h2 className="font-display text-xl font-bold flex items-center gap-2">
+                     <ShoppingCart className="text-primary" /> Your Cart
+                   </h2>
+                   <button
+                     onClick={() => setShowCart(false)}
+                     className="lg:hidden p-2 rounded-lg hover:bg-muted"
+                   >
+                     ✕
+                   </button>
+                 </div>
+ 
+                 <div className="flex-grow overflow-y-auto p-4 max-h-[40vh] lg:max-h-[300px]">
+                   {cart.length === 0 ? (
+                     <div className="text-center py-8 text-muted-foreground">
+                       <ShoppingCart size={48} className="mx-auto mb-4 opacity-30" />
+                       <p>Your cart is empty</p>
+                       <p className="text-sm">Add some healthy meals!</p>
+                     </div>
+                   ) : (
+                     <div className="space-y-3">
+                       {cart.map((item) => (
+                         <div
+                           key={item.id}
+                           className="flex items-center gap-3 p-3 rounded-xl bg-muted/30"
+                         >
+                           <span className="text-2xl">{item.image}</span>
+                           <div className="flex-grow">
+                             <p className="font-medium text-sm">{item.name}</p>
+                             <p className="text-xs text-muted-foreground">
+                               {item.calories * item.quantity} kcal
+                             </p>
+                           </div>
+                           <div className="text-right">
+                             <p className="font-semibold">${(item.price * item.quantity).toFixed(2)}</p>
+                             <p className="text-xs text-muted-foreground">x{item.quantity}</p>
+                           </div>
+                           <button
+                             onClick={() => removeFromCart(item.id)}
+                             className="p-1 text-destructive hover:bg-destructive/10 rounded"
+                           >
+                             <Trash2 size={16} />
+                           </button>
+                         </div>
+                       ))}
+                     </div>
+                   )}
+                 </div>
+ 
+                 <div className="p-4 border-t border-border/50 space-y-4">
+                   {/* Summary */}
+                   <div className="space-y-2">
+                     <div className="flex justify-between text-sm">
+                       <span className="text-muted-foreground">Subtotal</span>
+                       <span>${cartTotal.toFixed(2)}</span>
+                     </div>
+                     <div className="flex justify-between text-sm">
+                       <span className="text-muted-foreground">Total Calories</span>
+                       <span className="flex items-center gap-1">
+                         <Flame size={14} className="text-primary" />
+                         {cartCalories} kcal
+                       </span>
+                     </div>
+                     <div className="flex justify-between text-sm">
+                       <span className="text-muted-foreground">Delivery</span>
+                       <span className="text-success">Free</span>
+                     </div>
+                     <div className="flex justify-between font-bold text-lg pt-2 border-t border-border/50">
+                       <span>Total</span>
+                       <span className="text-primary">${cartTotal.toFixed(2)}</span>
+                     </div>
+                   </div>
+ 
+                   {/* Address */}
+                   <div className="space-y-2">
+                     <label className="text-sm font-medium flex items-center gap-2">
+                       <MapPin size={16} className="text-primary" /> Delivery Address
+                     </label>
+                     <Input
+                       placeholder="Enter your full address"
+                       value={address}
+                       onChange={(e) => setAddress(e.target.value)}
+                       className="bg-background/50"
+                     />
+                   </div>
+ 
+                   {/* Place Order Button */}
+                   <Button
+                     onClick={handlePlaceOrder}
+                     disabled={cart.length === 0}
+                     className="w-full h-12 text-lg font-semibold shadow-energy hover:shadow-energy-lg transition-all duration-300"
+                   >
+                     <Truck className="mr-2" /> Place Order
+                   </Button>
+                 </div>
+               </Card>
+             </div>
+           </div>
+         </div>
+       </main>
+ 
+       {/* Mobile Cart Button */}
+       {cartItemCount > 0 && !showCart && (
+         <div className="fixed bottom-4 left-4 right-4 lg:hidden z-40">
+           <Button
+             onClick={() => setShowCart(true)}
+             className="w-full h-14 shadow-energy-lg animate-fade-up"
+           >
+             <ShoppingCart className="mr-2" />
+             View Cart ({cartItemCount}) - ${cartTotal.toFixed(2)}
+           </Button>
+         </div>
+       )}
+     </div>
+   );
+ };
+ 
+ export default OrderFood;
