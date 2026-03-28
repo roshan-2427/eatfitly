@@ -88,7 +88,7 @@
                </div>
                <div className="flex items-center justify-between">
                  <span className="font-medium">Total</span>
-                 <span className="font-bold text-primary text-xl">${cartTotal.toFixed(2)}</span>
+                 <span className="font-bold text-primary text-xl">₹{cartTotal.toFixed(0)}</span>
                </div>
              </div>
              <div className="flex items-center gap-2 text-sm text-muted-foreground">
