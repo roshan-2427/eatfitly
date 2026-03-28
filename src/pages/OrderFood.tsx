@@ -206,7 +206,7 @@
                            </div>
                          </div>
                          <div className="flex items-center justify-between mt-4 pt-3 border-t border-border/50">
-                           <span className="font-bold text-lg">${item.price}</span>
+                           <span className="font-bold text-lg">₹{item.price}</span>
                            {inCart ? (
                              <div className="flex items-center gap-2">
                                <button
@@ -280,7 +280,7 @@
                              </p>
                            </div>
                            <div className="text-right">
-                             <p className="font-semibold">${(item.price * item.quantity).toFixed(2)}</p>
+                             <p className="font-semibold">₹{(item.price * item.quantity).toFixed(0)}</p>
                              <p className="text-xs text-muted-foreground">x{item.quantity}</p>
                            </div>
                            <button
@@ -300,7 +300,7 @@
                    <div className="space-y-2">
                      <div className="flex justify-between text-sm">
                        <span className="text-muted-foreground">Subtotal</span>
-                       <span>${cartTotal.toFixed(2)}</span>
+                       <span>₹{cartTotal.toFixed(0)}</span>
                      </div>
                      <div className="flex justify-between text-sm">
                        <span className="text-muted-foreground">Total Calories</span>
@@ -315,7 +315,7 @@
                      </div>
                      <div className="flex justify-between font-bold text-lg pt-2 border-t border-border/50">
                        <span>Total</span>
-                       <span className="text-primary">${cartTotal.toFixed(2)}</span>
+                       <span className="text-primary">₹{cartTotal.toFixed(0)}</span>
                      </div>
                    </div>
  
@@ -355,7 +355,7 @@
              className="w-full h-14 shadow-energy-lg animate-fade-up"
            >
              <ShoppingCart className="mr-2" />
-             View Cart ({cartItemCount}) - ${cartTotal.toFixed(2)}
+             View Cart ({cartItemCount}) - ₹{cartTotal.toFixed(0)}
            </Button>
          </div>
        )}
