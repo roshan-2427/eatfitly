@@ -12,18 +12,18 @@
  import { cn } from '@/lib/utils';
  
  const foodItems = [
-   { id: '1', name: 'Grilled Chicken Breast', price: 12.99, calories: 280, image: '🍗', category: 'Protein', tags: ['high-protein', 'low-carb'] },
-   { id: '2', name: 'Quinoa Power Bowl', price: 10.99, calories: 420, image: '🥗', category: 'Bowls', tags: ['vegan', 'high-fiber'] },
-   { id: '3', name: 'Salmon & Vegetables', price: 15.99, calories: 380, image: '🐟', category: 'Protein', tags: ['omega-3', 'keto'] },
-   { id: '4', name: 'Greek Yogurt Parfait', price: 7.99, calories: 220, image: '🍨', category: 'Snacks', tags: ['breakfast', 'protein'] },
-   { id: '5', name: 'Lean Beef Steak', price: 18.99, calories: 450, image: '🥩', category: 'Protein', tags: ['high-protein', 'iron'] },
-   { id: '6', name: 'Mixed Green Salad', price: 8.99, calories: 150, image: '🥬', category: 'Salads', tags: ['low-cal', 'vegan'] },
-   { id: '7', name: 'Brown Rice & Chicken', price: 11.99, calories: 520, image: '🍚', category: 'Bowls', tags: ['meal-prep', 'balanced'] },
-   { id: '8', name: 'Protein Smoothie', price: 6.99, calories: 320, image: '🥤', category: 'Drinks', tags: ['post-workout', 'protein'] },
-   { id: '9', name: 'Avocado Toast', price: 9.99, calories: 350, image: '🥑', category: 'Breakfast', tags: ['healthy-fats', 'fiber'] },
-   { id: '10', name: 'Egg White Omelette', price: 8.99, calories: 180, image: '🍳', category: 'Breakfast', tags: ['low-cal', 'protein'] },
-   { id: '11', name: 'Sweet Potato Bowl', price: 9.99, calories: 380, image: '🍠', category: 'Bowls', tags: ['complex-carbs', 'vegan'] },
-   { id: '12', name: 'Grilled Fish Tacos', price: 13.99, calories: 420, image: '🌮', category: 'Mains', tags: ['omega-3', 'balanced'] },
+  { id: '1', name: 'Grilled Chicken Breast', price: 249, calories: 280, image: '🍗', category: 'Protein', tags: ['high-protein', 'low-carb'] },
+    { id: '2', name: 'Quinoa Power Bowl', price: 199, calories: 420, image: '🥗', category: 'Bowls', tags: ['vegan', 'high-fiber'] },
+    { id: '3', name: 'Salmon & Vegetables', price: 349, calories: 380, image: '🐟', category: 'Protein', tags: ['omega-3', 'keto'] },
+    { id: '4', name: 'Greek Yogurt Parfait', price: 149, calories: 220, image: '🍨', category: 'Snacks', tags: ['breakfast', 'protein'] },
+    { id: '5', name: 'Lean Beef Steak', price: 399, calories: 450, image: '🥩', category: 'Protein', tags: ['high-protein', 'iron'] },
+    { id: '6', name: 'Mixed Green Salad', price: 129, calories: 150, image: '🥬', category: 'Salads', tags: ['low-cal', 'vegan'] },
+    { id: '7', name: 'Brown Rice & Chicken', price: 179, calories: 520, image: '🍚', category: 'Bowls', tags: ['meal-prep', 'balanced'] },
+    { id: '8', name: 'Protein Smoothie', price: 119, calories: 320, image: '🥤', category: 'Drinks', tags: ['post-workout', 'protein'] },
+    { id: '9', name: 'Avocado Toast', price: 159, calories: 350, image: '🥑', category: 'Breakfast', tags: ['healthy-fats', 'fiber'] },
+    { id: '10', name: 'Egg White Omelette', price: 139, calories: 180, image: '🍳', category: 'Breakfast', tags: ['low-cal', 'protein'] },
+    { id: '11', name: 'Sweet Potato Bowl', price: 169, calories: 380, image: '🍠', category: 'Bowls', tags: ['complex-carbs', 'vegan'] },
+    { id: '12', name: 'Grilled Fish Tacos', price: 279, calories: 420, image: '🌮', category: 'Mains', tags: ['omega-3', 'balanced'] },
  ];
  
  const categories = ['All', 'Protein', 'Bowls', 'Salads', 'Breakfast', 'Snacks', 'Drinks', 'Mains'];
@@ -88,7 +88,7 @@
                </div>
                <div className="flex items-center justify-between">
                  <span className="font-medium">Total</span>
-                 <span className="font-bold text-primary text-xl">${cartTotal.toFixed(2)}</span>
+                 <span className="font-bold text-primary text-xl">₹{cartTotal.toFixed(0)}</span>
                </div>
              </div>
              <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -206,7 +206,7 @@
                            </div>
                          </div>
                          <div className="flex items-center justify-between mt-4 pt-3 border-t border-border/50">
-                           <span className="font-bold text-lg">${item.price}</span>
+                           <span className="font-bold text-lg">₹{item.price}</span>
                            {inCart ? (
                              <div className="flex items-center gap-2">
                                <button
@@ -280,7 +280,7 @@
                              </p>
                            </div>
                            <div className="text-right">
-                             <p className="font-semibold">${(item.price * item.quantity).toFixed(2)}</p>
+                             <p className="font-semibold">₹{(item.price * item.quantity).toFixed(0)}</p>
                              <p className="text-xs text-muted-foreground">x{item.quantity}</p>
                            </div>
                            <button
@@ -300,7 +300,7 @@
                    <div className="space-y-2">
                      <div className="flex justify-between text-sm">
                        <span className="text-muted-foreground">Subtotal</span>
-                       <span>${cartTotal.toFixed(2)}</span>
+                       <span>₹{cartTotal.toFixed(0)}</span>
                      </div>
                      <div className="flex justify-between text-sm">
                        <span className="text-muted-foreground">Total Calories</span>
@@ -315,7 +315,7 @@
                      </div>
                      <div className="flex justify-between font-bold text-lg pt-2 border-t border-border/50">
                        <span>Total</span>
-                       <span className="text-primary">${cartTotal.toFixed(2)}</span>
+                       <span className="text-primary">₹{cartTotal.toFixed(0)}</span>
                      </div>
                    </div>
  
@@ -355,7 +355,7 @@
              className="w-full h-14 shadow-energy-lg animate-fade-up"
            >
              <ShoppingCart className="mr-2" />
-             View Cart ({cartItemCount}) - ${cartTotal.toFixed(2)}
+             View Cart ({cartItemCount}) - ₹{cartTotal.toFixed(0)}
            </Button>
          </div>
        )}
