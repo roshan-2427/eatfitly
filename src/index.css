@@ -4,98 +4,60 @@
 @tailwind components;
 @tailwind utilities;
 
-/* EATFITLY Design System - Bold Yellow & Black Theme
-All colors MUST be HSL.
+/* EATFITLY Design System - Premium Dark Theme with Amber/Gold Accents
+   Inspired by dark food-delivery apps.
+   All colors MUST be HSL.
 */
 
 @layer base {
   :root {
-    --background: 60 10% 98%;
-    --foreground: 45 10% 8%;
+    --background: 30 8% 7%;
+    --foreground: 40 20% 95%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 45 10% 8%;
+    --card: 30 8% 11%;
+    --card-foreground: 40 20% 95%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 45 10% 8%;
+    --popover: 30 8% 11%;
+    --popover-foreground: 40 20% 95%;
 
-    --primary: 45 100% 51%;
-    --primary-foreground: 45 10% 8%;
+    --primary: 40 100% 50%;
+    --primary-foreground: 30 10% 6%;
 
-    --secondary: 45 10% 8%;
-    --secondary-foreground: 60 10% 98%;
+    --secondary: 30 8% 16%;
+    --secondary-foreground: 40 20% 95%;
 
-    --muted: 45 20% 92%;
-    --muted-foreground: 45 10% 40%;
+    --muted: 30 8% 16%;
+    --muted-foreground: 30 15% 55%;
 
-    --accent: 45 100% 60%;
-    --accent-foreground: 45 10% 8%;
+    --accent: 35 100% 55%;
+    --accent-foreground: 30 10% 6%;
 
     --success: 142 76% 36%;
     --success-foreground: 0 0% 100%;
 
     --warning: 38 92% 50%;
-    --warning-foreground: 45 10% 8%;
+    --warning-foreground: 30 10% 6%;
 
-    --energy: 45 100% 51%;
-    --energy-glow: 45 100% 60%;
+    --energy: 40 100% 50%;
+    --energy-glow: 35 100% 60%;
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 45 20% 85%;
-    --input: 45 20% 90%;
-    --ring: 45 100% 51%;
+    --border: 30 8% 18%;
+    --input: 30 8% 14%;
+    --ring: 40 100% 50%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
 
-    --sidebar-background: 45 10% 8%;
-    --sidebar-foreground: 60 10% 98%;
-    --sidebar-primary: 45 100% 51%;
-    --sidebar-primary-foreground: 45 10% 8%;
-    --sidebar-accent: 45 20% 15%;
-    --sidebar-accent-foreground: 60 10% 98%;
-    --sidebar-border: 45 20% 20%;
-    --sidebar-ring: 45 100% 51%;
-  }
-
-  .dark {
-    --background: 45 10% 6%;
-    --foreground: 60 10% 98%;
-
-    --card: 45 10% 10%;
-    --card-foreground: 60 10% 98%;
-
-    --popover: 45 10% 10%;
-    --popover-foreground: 60 10% 98%;
-
-    --primary: 45 100% 51%;
-    --primary-foreground: 45 10% 8%;
-
-    --secondary: 60 10% 98%;
-    --secondary-foreground: 45 10% 8%;
-
-    --muted: 45 10% 15%;
-    --muted-foreground: 45 20% 60%;
-
-    --accent: 45 100% 51%;
-    --accent-foreground: 45 10% 8%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 45 10% 20%;
-    --input: 45 10% 20%;
-    --ring: 45 100% 51%;
-
-    --sidebar-background: 45 10% 8%;
-    --sidebar-foreground: 60 10% 98%;
-    --sidebar-primary: 45 100% 51%;
-    --sidebar-primary-foreground: 45 10% 8%;
-    --sidebar-accent: 45 20% 15%;
-    --sidebar-accent-foreground: 60 10% 98%;
-    --sidebar-border: 45 20% 20%;
-    --sidebar-ring: 45 100% 51%;
+    --sidebar-background: 30 8% 7%;
+    --sidebar-foreground: 40 20% 95%;
+    --sidebar-primary: 40 100% 50%;
+    --sidebar-primary-foreground: 30 10% 6%;
+    --sidebar-accent: 30 8% 16%;
+    --sidebar-accent-foreground: 40 20% 95%;
+    --sidebar-border: 30 8% 18%;
+    --sidebar-ring: 40 100% 50%;
   }
 }
 
@@ -119,7 +81,8 @@ All colors MUST be HSL.
   }
 
   .glass-card {
-    @apply backdrop-blur-xl bg-card/80 border border-border/50 shadow-2xl;
+    backdrop-filter: blur(24px) saturate(180%);
+    @apply bg-card/70 border border-border/40 shadow-2xl;
   }
 
   .energy-glow {
@@ -137,6 +100,17 @@ All colors MUST be HSL.
   .animate-pulse-glow {
     animation: pulse-glow 2s ease-in-out infinite;
   }
+
+  .shimmer {
+    background: linear-gradient(
+      110deg,
+      transparent 25%,
+      hsl(var(--primary) / 0.08) 37%,
+      transparent 63%
+    );
+    background-size: 300% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
 }
 
 @keyframes float {
@@ -145,6 +119,11 @@ All colors MUST be HSL.
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px hsl(var(--primary) / 0.4); }
-  50% { box-shadow: 0 0 40px hsl(var(--primary) / 0.8); }
+  0%, 100% { box-shadow: 0 0 20px hsl(var(--primary) / 0.3); }
+  50% { box-shadow: 0 0 50px hsl(var(--primary) / 0.6), 0 0 100px hsl(var(--primary) / 0.2); }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }

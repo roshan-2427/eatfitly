@@ -6,18 +6,14 @@ import Logo from '@/components/Logo';
 import ProgressSteps from '@/components/ProgressSteps';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, TrendingUp, TrendingDown, Target, Flame, Heart, Scale, Loader2 } from 'lucide-react';
+import { ArrowRight, TrendingUp, TrendingDown, Target, Flame, Scale } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { supabase } from '@/integrations/supabase/client';
-import { useToast } from '@/hooks/use-toast';
 
 const BMIResult = () => {
   const navigate = useNavigate();
   const { userDetails, bmiResult, setBmiResult, weightGoal, setWeightGoal, setDietPlan } = useUser();
   const [selectedGoal, setSelectedGoal] = useState<WeightGoal | null>(null);
   const [animateValue, setAnimateValue] = useState(false);
-  const [isGenerating, setIsGenerating] = useState(false);
-  const { toast } = useToast();
 
   useEffect(() => {
     if (!userDetails) {
@@ -29,60 +25,44 @@ const BMIResult = () => {
     setTimeout(() => setAnimateValue(true), 300);
   }, [userDetails, navigate, setBmiResult]);
 
-  const handleContinue = async () => {
+  const handleContinue = () => {
     if (!selectedGoal || !userDetails) return;
     setWeightGoal(selectedGoal);
-    setIsGenerating(true);
 
-    const calorieTarget = calculateCalorieNeeds(userDetails, selectedGoal);
+    const calories = calculateCalorieNeeds(userDetails, selectedGoal);
+    const protein = Math.round(userDetails.weight * (selectedGoal === 'gain' ? 2.2 : 1.8));
+    const fats = Math.round(calories * 0.25 / 9);
+    const carbs = Math.round((calories - protein * 4 - fats * 9) / 4);
 
-    try {
-      const { data, error } = await supabase.functions.invoke('generate-diet-plan', {
-        body: {
-          userDetails,
-          weightGoal: selectedGoal,
-          calorieTarget,
-        },
-      });
+    const mealSplit = selectedGoal === 'gain'
+      ? [
+          { name: 'Breakfast', time: '8:00 AM', pct: 0.25, foods: ['Oatmeal with banana & peanut butter', 'Boiled eggs (3)', 'Glass of milk'] },
+          { name: 'Mid-Morning Snack', time: '10:30 AM', pct: 0.1, foods: ['Handful of almonds & walnuts', 'Protein shake'] },
+          { name: 'Lunch', time: '1:00 PM', pct: 0.3, foods: ['Brown rice / Roti (2)', 'Chicken curry / Paneer', 'Dal & vegetables'] },
+          { name: 'Evening Snack', time: '4:30 PM', pct: 0.1, foods: ['Sprouts chaat', 'Banana shake'] },
+          { name: 'Dinner', time: '7:30 PM', pct: 0.25, foods: ['Chapati (2) with dal', 'Grilled fish / Egg curry', 'Mixed salad'] },
+        ]
+      : [
+          { name: 'Breakfast', time: '8:00 AM', pct: 0.25, foods: ['Moong dal chilla', 'Green tea', 'Fruit bowl'] },
+          { name: 'Mid-Morning Snack', time: '10:30 AM', pct: 0.1, foods: ['Greek yogurt', 'Handful of walnuts'] },
+          { name: 'Lunch', time: '1:00 PM', pct: 0.3, foods: ['Brown rice / Roti (1)', 'Grilled chicken / Paneer tikka', 'Mixed vegetables'] },
+          { name: 'Evening Snack', time: '4:30 PM', pct: 0.1, foods: ['Sprouts salad', 'Green tea'] },
+          { name: 'Dinner', time: '7:30 PM', pct: 0.25, foods: ['Soup', 'Grilled fish / Egg white omelette', 'Steamed vegetables'] },
+        ];
 
-      if (error) throw error;
-
-      if (data?.dietPlan) {
-        setDietPlan(data.dietPlan);
-        navigate('/diet-plan');
-      } else {
-        throw new Error('Invalid response from AI');
-      }
-    } catch (err: any) {
-      console.error('Diet plan generation error:', err);
-      toast({
-        title: 'Failed to generate diet plan',
-        description: err.message || 'Please try again.',
-        variant: 'destructive',
-      });
-
-      // Fallback to static plan
-      const calories = calorieTarget;
-      const protein = Math.round(userDetails.weight * (selectedGoal === 'gain' ? 2.2 : 1.8));
-      const fats = Math.round(calories * 0.25 / 9);
-      const carbs = Math.round((calories - protein * 4 - fats * 9) / 4);
-
-      setDietPlan({
-        dailyCalories: calories,
-        protein,
-        carbs,
-        fats,
-        meals: [
-          { name: 'Breakfast', time: '8:00 AM', calories: Math.round(calories * 0.25), foods: ['Oatmeal with fruits', 'Eggs', 'Toast'] },
-          { name: 'Lunch', time: '1:00 PM', calories: Math.round(calories * 0.35), foods: ['Grilled chicken', 'Brown rice', 'Vegetables'] },
-          { name: 'Snack', time: '4:00 PM', calories: Math.round(calories * 0.1), foods: ['Greek yogurt', 'Nuts'] },
-          { name: 'Dinner', time: '7:00 PM', calories: Math.round(calories * 0.3), foods: ['Fish or lean meat', 'Sweet potato', 'Salad'] },
-        ],
-      });
-      navigate('/diet-plan');
-    } finally {
-      setIsGenerating(false);
-    }
+    setDietPlan({
+      dailyCalories: calories,
+      protein,
+      carbs,
+      fats,
+      meals: mealSplit.map(m => ({
+        name: m.name,
+        time: m.time,
+        calories: Math.round(calories * m.pct),
+        foods: m.foods,
+      })),
+    });
+    navigate('/diet-plan');
   };
 
   if (!bmiResult || !userDetails) return null;
@@ -181,7 +161,6 @@ const BMIResult = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <button
                 onClick={() => setSelectedGoal('loss')}
-                disabled={isGenerating}
                 className={cn(
                   'p-6 rounded-2xl border-2 transition-all duration-300 text-left hover-lift',
                   selectedGoal === 'loss'
@@ -205,7 +184,6 @@ const BMIResult = () => {
 
               <button
                 onClick={() => setSelectedGoal('gain')}
-                disabled={isGenerating}
                 className={cn(
                   'p-6 rounded-2xl border-2 transition-all duration-300 text-left hover-lift',
                   selectedGoal === 'gain'
@@ -232,21 +210,12 @@ const BMIResult = () => {
           {/* Continue Button */}
           <Button
             onClick={handleContinue}
-            disabled={!selectedGoal || isGenerating}
+            disabled={!selectedGoal}
             size="lg"
             className="w-full h-14 text-lg font-semibold shadow-energy hover:shadow-energy-lg transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {isGenerating ? (
-              <>
-                <Loader2 className="mr-2 animate-spin" />
-                AI is generating your plan...
-              </>
-            ) : (
-              <>
-                Generate My Diet Plan
-                <ArrowRight className="ml-2" />
-              </>
-            )}
+            Generate My Diet Plan
+            <ArrowRight className="ml-2" />
           </Button>
         </div>
       </main>
