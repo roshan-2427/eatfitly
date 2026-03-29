@@ -39,7 +39,7 @@ const foodItems = [
   { id: '24', name: 'Sprouts Salad', price: 89, calories: 180, image: '🌱', category: 'Salads', tags: ['protein', 'low-cal'] },
 ];
  
- const categories = ['All', 'Protein', 'Bowls', 'Salads', 'Breakfast', 'Snacks', 'Drinks', 'Mains'];
+ const categories = ['All', 'Protein', 'Indian', 'Bowls', 'Salads', 'Breakfast', 'Snacks', 'Drinks', 'Mains'];
  
  const OrderFood = () => {
    const navigate = useNavigate();
