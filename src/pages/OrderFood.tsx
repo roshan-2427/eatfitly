@@ -11,20 +11,33 @@
  import { Plus, Minus, ShoppingCart, Trash2, Flame, Check, Truck, MapPin } from 'lucide-react';
  import { cn } from '@/lib/utils';
  
- const foodItems = [
+const foodItems = [
   { id: '1', name: 'Grilled Chicken Breast', price: 249, calories: 280, image: '🍗', category: 'Protein', tags: ['high-protein', 'low-carb'] },
-    { id: '2', name: 'Quinoa Power Bowl', price: 199, calories: 420, image: '🥗', category: 'Bowls', tags: ['vegan', 'high-fiber'] },
-    { id: '3', name: 'Salmon & Vegetables', price: 349, calories: 380, image: '🐟', category: 'Protein', tags: ['omega-3', 'keto'] },
-    { id: '4', name: 'Greek Yogurt Parfait', price: 149, calories: 220, image: '🍨', category: 'Snacks', tags: ['breakfast', 'protein'] },
-    { id: '5', name: 'Lean Beef Steak', price: 399, calories: 450, image: '🥩', category: 'Protein', tags: ['high-protein', 'iron'] },
-    { id: '6', name: 'Mixed Green Salad', price: 129, calories: 150, image: '🥬', category: 'Salads', tags: ['low-cal', 'vegan'] },
-    { id: '7', name: 'Brown Rice & Chicken', price: 179, calories: 520, image: '🍚', category: 'Bowls', tags: ['meal-prep', 'balanced'] },
-    { id: '8', name: 'Protein Smoothie', price: 119, calories: 320, image: '🥤', category: 'Drinks', tags: ['post-workout', 'protein'] },
-    { id: '9', name: 'Avocado Toast', price: 159, calories: 350, image: '🥑', category: 'Breakfast', tags: ['healthy-fats', 'fiber'] },
-    { id: '10', name: 'Egg White Omelette', price: 139, calories: 180, image: '🍳', category: 'Breakfast', tags: ['low-cal', 'protein'] },
-    { id: '11', name: 'Sweet Potato Bowl', price: 169, calories: 380, image: '🍠', category: 'Bowls', tags: ['complex-carbs', 'vegan'] },
-    { id: '12', name: 'Grilled Fish Tacos', price: 279, calories: 420, image: '🌮', category: 'Mains', tags: ['omega-3', 'balanced'] },
- ];
+  { id: '2', name: 'Quinoa Power Bowl', price: 199, calories: 420, image: '🥗', category: 'Bowls', tags: ['vegan', 'high-fiber'] },
+  { id: '3', name: 'Salmon & Vegetables', price: 349, calories: 380, image: '🐟', category: 'Protein', tags: ['omega-3', 'keto'] },
+  { id: '4', name: 'Greek Yogurt Parfait', price: 149, calories: 220, image: '🍨', category: 'Snacks', tags: ['breakfast', 'protein'] },
+  { id: '5', name: 'Lean Beef Steak', price: 399, calories: 450, image: '🥩', category: 'Protein', tags: ['high-protein', 'iron'] },
+  { id: '6', name: 'Mixed Green Salad', price: 129, calories: 150, image: '🥬', category: 'Salads', tags: ['low-cal', 'vegan'] },
+  { id: '7', name: 'Brown Rice & Chicken', price: 179, calories: 520, image: '🍚', category: 'Bowls', tags: ['meal-prep', 'balanced'] },
+  { id: '8', name: 'Protein Smoothie', price: 119, calories: 320, image: '🥤', category: 'Drinks', tags: ['post-workout', 'protein'] },
+  { id: '9', name: 'Avocado Toast', price: 159, calories: 350, image: '🥑', category: 'Breakfast', tags: ['healthy-fats', 'fiber'] },
+  { id: '10', name: 'Egg White Omelette', price: 139, calories: 180, image: '🍳', category: 'Breakfast', tags: ['low-cal', 'protein'] },
+  { id: '11', name: 'Sweet Potato Bowl', price: 169, calories: 380, image: '🍠', category: 'Bowls', tags: ['complex-carbs', 'vegan'] },
+  { id: '12', name: 'Grilled Fish Tacos', price: 279, calories: 420, image: '🌮', category: 'Mains', tags: ['omega-3', 'balanced'] },
+  // Indian foods
+  { id: '13', name: 'Dal Tadka', price: 129, calories: 250, image: '🍲', category: 'Indian', tags: ['protein', 'vegan'] },
+  { id: '14', name: 'Paneer Tikka', price: 199, calories: 320, image: '🧀', category: 'Indian', tags: ['high-protein', 'vegetarian'] },
+  { id: '15', name: 'Palak Paneer', price: 189, calories: 290, image: '🥬', category: 'Indian', tags: ['protein', 'iron'] },
+  { id: '16', name: 'Chole (Chickpea Curry)', price: 139, calories: 310, image: '🫘', category: 'Indian', tags: ['high-fiber', 'protein'] },
+  { id: '17', name: 'Rajma Chawal', price: 149, calories: 480, image: '🍛', category: 'Indian', tags: ['protein', 'balanced'] },
+  { id: '18', name: 'Tandoori Chicken', price: 269, calories: 350, image: '🍗', category: 'Indian', tags: ['high-protein', 'low-carb'] },
+  { id: '19', name: 'Moong Dal Chilla', price: 99, calories: 200, image: '🥞', category: 'Indian', tags: ['protein', 'low-cal'] },
+  { id: '20', name: 'Soya Keema', price: 159, calories: 280, image: '🍖', category: 'Indian', tags: ['high-protein', 'vegan'] },
+  { id: '21', name: 'Egg Curry', price: 149, calories: 300, image: '🥚', category: 'Indian', tags: ['protein', 'balanced'] },
+  { id: '22', name: 'Chicken Biryani', price: 219, calories: 550, image: '🍚', category: 'Indian', tags: ['high-protein', 'meal'] },
+  { id: '23', name: 'Masoor Dal & Roti', price: 119, calories: 350, image: '🫓', category: 'Indian', tags: ['protein', 'fiber'] },
+  { id: '24', name: 'Sprouts Salad', price: 89, calories: 180, image: '🌱', category: 'Salads', tags: ['protein', 'low-cal'] },
+];
  
  const categories = ['All', 'Protein', 'Bowls', 'Salads', 'Breakfast', 'Snacks', 'Drinks', 'Mains'];
  
