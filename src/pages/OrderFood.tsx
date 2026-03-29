@@ -244,23 +244,23 @@ const foodItems = [
                            {inCart ? (
                              <div className="flex items-center gap-2">
                                <button
-                                 onClick={() => updateQuantity(item.id, inCart.quantity - 1)}
-                                 className="w-8 h-8 rounded-full bg-muted flex items-center justify-center hover:bg-muted/80 transition-colors"
-                               >
-                                 <Minus size={16} />
-                               </button>
-                               <span className="w-8 text-center font-semibold">{inCart.quantity}</span>
-                               <button
-                                 onClick={() => updateQuantity(item.id, inCart.quantity + 1)}
-                                 className="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center hover:bg-primary/90 transition-colors"
-                               >
-                                 <Plus size={16} />
-                               </button>
-                             </div>
-                           ) : (
-                             <Button
-                               size="sm"
-                               onClick={() => addToCart({ ...item })}
+                                  onClick={() => handleUpdateQuantity(item.id, inCart.quantity - 1)}
+                                  className="w-8 h-8 rounded-full bg-muted flex items-center justify-center hover:bg-muted/80 transition-colors"
+                                >
+                                  <Minus size={16} />
+                                </button>
+                                <span className="w-8 text-center font-semibold">{inCart.quantity}</span>
+                                <button
+                                  onClick={() => handleUpdateQuantity(item.id, inCart.quantity + 1)}
+                                  className="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center hover:bg-primary/90 transition-colors"
+                                >
+                                  <Plus size={16} />
+                                </button>
+                              </div>
+                            ) : (
+                              <Button
+                                size="sm"
+                                onClick={() => handleAddToCart(item)}
                                className="shadow-energy"
                              >
                                <Plus size={16} className="mr-1" /> Add
