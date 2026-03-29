@@ -59,10 +59,31 @@ const foodItems = [
      ? foodItems
      : foodItems.filter(item => item.category === selectedCategory);
  
-   const cartTotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-   const cartCalories = cart.reduce((sum, item) => sum + item.calories * item.quantity, 0);
-   const cartItemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
- 
+    const cartTotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const cartCalories = cart.reduce((sum, item) => sum + item.calories * item.quantity, 0);
+    const cartItemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const dailyTarget = dietPlan?.dailyCalories || 0;
+    const isOverCalories = cartCalories > dailyTarget && dailyTarget > 0;
+
+    const handleAddToCart = (item: typeof foodItems[0]) => {
+      const newCalories = cartCalories + item.calories;
+      if (dailyTarget > 0 && newCalories > dailyTarget) {
+        toast.warning(`⚠️ Adding this takes your cart to ${newCalories} kcal — exceeds your daily target of ${dailyTarget} kcal!`);
+      }
+      addToCart({ ...item });
+    };
+
+    const handleUpdateQuantity = (id: string, newQty: number) => {
+      const item = cart.find(c => c.id === id);
+      if (item && newQty > item.quantity) {
+        const newCalories = cartCalories + item.calories;
+        if (dailyTarget > 0 && newCalories > dailyTarget) {
+          toast.warning(`⚠️ Cart will be ${newCalories} kcal — exceeds your daily target of ${dailyTarget} kcal!`);
+        }
+      }
+      updateQuantity(id, newQty);
+    };
+
    const handlePlaceOrder = () => {
      if (cart.length === 0) {
        toast.error('Your cart is empty!');
