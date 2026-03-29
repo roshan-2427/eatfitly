@@ -329,20 +329,29 @@ const foodItems = [
                    )}
                  </div>
  
-                 <div className="p-4 border-t border-border/50 space-y-4">
-                   {/* Summary */}
-                   <div className="space-y-2">
-                     <div className="flex justify-between text-sm">
-                       <span className="text-muted-foreground">Subtotal</span>
-                       <span>₹{cartTotal.toFixed(0)}</span>
-                     </div>
-                     <div className="flex justify-between text-sm">
-                       <span className="text-muted-foreground">Total Calories</span>
-                       <span className="flex items-center gap-1">
-                         <Flame size={14} className="text-primary" />
-                         {cartCalories} kcal
-                       </span>
-                     </div>
+                  <div className="p-4 border-t border-border/50 space-y-4">
+                    {/* Calorie Warning */}
+                    {isOverCalories && (
+                      <div className="flex items-start gap-2 p-3 rounded-lg bg-destructive/10 border border-destructive/30 text-sm animate-fade-up">
+                        <Flame size={16} className="text-destructive mt-0.5 shrink-0" />
+                        <span className="text-destructive font-medium">
+                          Your cart ({cartCalories} kcal) exceeds your daily target of {dailyTarget} kcal by {cartCalories - dailyTarget} kcal!
+                        </span>
+                      </div>
+                    )}
+                    {/* Summary */}
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span className="text-muted-foreground">Subtotal</span>
+                        <span>₹{cartTotal.toFixed(0)}</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-muted-foreground">Total Calories</span>
+                        <span className={cn("flex items-center gap-1", isOverCalories && "text-destructive font-semibold")}>
+                          <Flame size={14} className={isOverCalories ? "text-destructive" : "text-primary"} />
+                          {cartCalories} / {dailyTarget} kcal
+                        </span>
+                      </div>
                      <div className="flex justify-between text-sm">
                        <span className="text-muted-foreground">Delivery</span>
                        <span className="text-success">Free</span>
