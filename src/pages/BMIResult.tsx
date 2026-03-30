@@ -5,14 +5,18 @@ import { calculateBMIResult, calculateCalorieNeeds } from '@/lib/bmiUtils';
 import Logo from '@/components/Logo';
 import ProgressSteps from '@/components/ProgressSteps';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowRight, TrendingUp, TrendingDown, Target, Flame, Scale } from 'lucide-react';
+import { ArrowRight, TrendingUp, TrendingDown, Target, Flame, Scale, Crosshair } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { toast } from '@/components/ui/sonner';
 
 const BMIResult = () => {
   const navigate = useNavigate();
-  const { userDetails, bmiResult, setBmiResult, weightGoal, setWeightGoal, setDietPlan } = useUser();
+  const { userDetails, bmiResult, setBmiResult, weightGoal, setWeightGoal, setTargetWeight, setDietPlan } = useUser();
   const [selectedGoal, setSelectedGoal] = useState<WeightGoal | null>(null);
+  const [targetWeightInput, setTargetWeightInput] = useState('');
   const [animateValue, setAnimateValue] = useState(false);
 
   useEffect(() => {
@@ -27,12 +31,51 @@ const BMIResult = () => {
 
   const handleContinue = () => {
     if (!selectedGoal || !userDetails) return;
-    setWeightGoal(selectedGoal);
 
-    const calories = calculateCalorieNeeds(userDetails, selectedGoal);
-    const protein = Math.round(userDetails.weight * (selectedGoal === 'gain' ? 2.2 : 1.8));
+    const tw = parseFloat(targetWeightInput);
+    if (!tw || tw <= 0) {
+      toast.error('Please enter a valid target weight');
+      return;
+    }
+
+    if (selectedGoal === 'loss' && tw >= userDetails.weight) {
+      toast.error('Target weight should be less than your current weight for weight loss');
+      return;
+    }
+    if (selectedGoal === 'gain' && tw <= userDetails.weight) {
+      toast.error('Target weight should be more than your current weight for weight gain');
+      return;
+    }
+
+    setWeightGoal(selectedGoal);
+    setTargetWeight(tw);
+
+    // Calculate calories based on target weight difference
+    const weightDiff = Math.abs(tw - userDetails.weight);
+    const baseCalories = calculateCalorieNeeds(userDetails, 'maintain');
+    
+    // More aggressive deficit/surplus for bigger weight differences
+    let calorieAdjustment: number;
+    if (weightDiff <= 5) {
+      calorieAdjustment = 300;
+    } else if (weightDiff <= 10) {
+      calorieAdjustment = 500;
+    } else if (weightDiff <= 20) {
+      calorieAdjustment = 700;
+    } else {
+      calorieAdjustment = 900;
+    }
+
+    const calories = selectedGoal === 'gain'
+      ? Math.round(baseCalories + calorieAdjustment)
+      : Math.round(Math.max(1200, baseCalories - calorieAdjustment));
+
+    const protein = Math.round(tw * (selectedGoal === 'gain' ? 2.2 : 1.8));
     const fats = Math.round(calories * 0.25 / 9);
     const carbs = Math.round((calories - protein * 4 - fats * 9) / 4);
+
+    // Estimated weeks to reach target
+    const weeksToGoal = Math.round(weightDiff / (selectedGoal === 'gain' ? 0.5 : 0.75));
 
     const mealSplit = selectedGoal === 'gain'
       ? [
@@ -207,10 +250,61 @@ const BMIResult = () => {
             </div>
           </div>
 
+          {/* Target Weight Input - appears after goal selection */}
+          {selectedGoal && (
+            <Card className="glass-card border-2 border-primary/20 animate-fade-up overflow-hidden">
+              <CardContent className="p-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                    <Crosshair size={24} className="text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-lg font-semibold">Set Your Target Weight</h3>
+                    <p className="text-sm text-muted-foreground">
+                      {selectedGoal === 'loss'
+                        ? `Current: ${userDetails.weight} kg — Enter a weight below this`
+                        : `Current: ${userDetails.weight} kg — Enter a weight above this`
+                      }
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-4">
+                  <div className="flex-grow space-y-2">
+                    <Label htmlFor="targetWeight" className="flex items-center gap-2">
+                      <Target size={16} className="text-primary" /> Target Weight (kg)
+                    </Label>
+                    <Input
+                      id="targetWeight"
+                      type="number"
+                      step="0.5"
+                      placeholder={selectedGoal === 'loss' ? `e.g. ${Math.round(userDetails.weight - 10)}` : `e.g. ${Math.round(userDetails.weight + 10)}`}
+                      value={targetWeightInput}
+                      onChange={(e) => setTargetWeightInput(e.target.value)}
+                      className="h-12 bg-input/50 border border-border focus:border-primary focus:ring-1 focus:ring-primary/30 transition-all duration-300"
+                    />
+                  </div>
+                  {targetWeightInput && parseFloat(targetWeightInput) > 0 && (
+                    <div className="text-center p-3 rounded-xl bg-primary/10 min-w-[100px] animate-fade-up">
+                      <p className="text-2xl font-bold text-primary">
+                        {Math.abs(parseFloat(targetWeightInput) - userDetails.weight).toFixed(1)}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        kg to {selectedGoal === 'loss' ? 'lose' : 'gain'}
+                      </p>
+                      <p className="text-[10px] text-muted-foreground mt-1">
+                        ~{Math.round(Math.abs(parseFloat(targetWeightInput) - userDetails.weight) / (selectedGoal === 'gain' ? 0.5 : 0.75))} weeks
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          )}
+
           {/* Continue Button */}
           <Button
             onClick={handleContinue}
-            disabled={!selectedGoal}
+            disabled={!selectedGoal || !targetWeightInput}
             size="lg"
             className="w-full h-14 text-lg font-semibold shadow-energy hover:shadow-energy-lg transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
           >

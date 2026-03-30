@@ -32,10 +32,12 @@
    setUserDetails: (details: UserDetails) => void;
    bmiResult: BMIResult | null;
    setBmiResult: (result: BMIResult) => void;
-   weightGoal: WeightGoal | null;
-   setWeightGoal: (goal: WeightGoal) => void;
-   dietPlan: DietPlan | null;
-   setDietPlan: (plan: DietPlan) => void;
+  weightGoal: WeightGoal | null;
+  setWeightGoal: (goal: WeightGoal) => void;
+  targetWeight: number | null;
+  setTargetWeight: (weight: number) => void;
+  dietPlan: DietPlan | null;
+  setDietPlan: (plan: DietPlan) => void;
    cart: CartItem[];
    addToCart: (item: Omit<CartItem, 'quantity'>) => void;
    removeFromCart: (id: string) => void;
@@ -50,8 +52,9 @@
  export const UserProvider = ({ children }: { children: ReactNode }) => {
    const [userDetails, setUserDetails] = useState<UserDetails | null>(null);
    const [bmiResult, setBmiResult] = useState<BMIResult | null>(null);
-   const [weightGoal, setWeightGoal] = useState<WeightGoal | null>(null);
-   const [dietPlan, setDietPlan] = useState<DietPlan | null>(null);
+  const [weightGoal, setWeightGoal] = useState<WeightGoal | null>(null);
+  const [targetWeight, setTargetWeight] = useState<number | null>(null);
+  const [dietPlan, setDietPlan] = useState<DietPlan | null>(null);
    const [cart, setCart] = useState<CartItem[]>([]);
    const [isLoggedIn, setIsLoggedIn] = useState(false);
  
@@ -90,10 +93,12 @@
          setUserDetails,
          bmiResult,
          setBmiResult,
-         weightGoal,
-         setWeightGoal,
-         dietPlan,
-         setDietPlan,
+        weightGoal,
+          setWeightGoal,
+          targetWeight,
+          setTargetWeight,
+          dietPlan,
+          setDietPlan,
          cart,
          addToCart,
          removeFromCart,
