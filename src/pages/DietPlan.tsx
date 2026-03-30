@@ -10,7 +10,7 @@
  
  const DietPlan = () => {
    const navigate = useNavigate();
-   const { userDetails, dietPlan, weightGoal } = useUser();
+   const { userDetails, dietPlan, weightGoal, targetWeight } = useUser();
  
    useEffect(() => {
      if (!userDetails || !dietPlan) {
@@ -54,12 +54,17 @@
              )}>
                {weightGoal === 'loss' ? 'Weight Loss Plan' : 'Weight Gain Plan'}
              </div>
-             <h1 className="font-display text-3xl lg:text-4xl font-bold">
-               Your Personalized Diet Plan
-             </h1>
-             <p className="text-muted-foreground">
-               Designed for {userDetails.name} to {weightGoal === 'loss' ? 'lose weight' : 'gain weight'} effectively
-             </p>
+              <h1 className="font-display text-3xl lg:text-4xl font-bold">
+                Your Personalized Diet Plan
+              </h1>
+              <p className="text-muted-foreground">
+                Designed for {userDetails.name} to reach {targetWeight ? `${targetWeight} kg` : (weightGoal === 'loss' ? 'a leaner body' : 'a stronger build')}
+              </p>
+              {targetWeight && (
+                <p className="text-sm text-primary font-medium">
+                  Current: {userDetails.weight} kg → Target: {targetWeight} kg ({Math.abs(userDetails.weight - targetWeight).toFixed(1)} kg to {weightGoal})
+                </p>
+              )}
            </div>
  
            {/* Macros Grid */}
@@ -135,15 +140,25 @@
              </ul>
            </div>
  
-           {/* Continue Button */}
-           <Button
-             onClick={() => navigate('/order-food')}
-             size="lg"
-             className="w-full h-14 text-lg font-semibold shadow-energy hover:shadow-energy-lg transition-all duration-300 hover:-translate-y-0.5"
-           >
-             Order Healthy Meals
-             <ArrowRight className="ml-2" />
-           </Button>
+            {/* Action Buttons */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Button
+                onClick={() => navigate('/diet-tracking')}
+                variant="outline"
+                size="lg"
+                className="h-14 text-lg font-semibold border-primary/30 hover:bg-primary/10 transition-all duration-300"
+              >
+                📊 Track My Progress
+              </Button>
+              <Button
+                onClick={() => navigate('/order-food')}
+                size="lg"
+                className="h-14 text-lg font-semibold shadow-energy hover:shadow-energy-lg transition-all duration-300 hover:-translate-y-0.5"
+              >
+                Order Healthy Meals
+                <ArrowRight className="ml-2" />
+              </Button>
+            </div>
          </div>
        </main>
      </div>
