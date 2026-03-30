@@ -7,6 +7,7 @@ import { UserProvider } from "@/context/UserContext";
 import Index from "./pages/Index";
 import BMIResult from "./pages/BMIResult";
 import DietPlan from "./pages/DietPlan";
+import DietTracking from "./pages/DietTracking";
 import OrderFood from "./pages/OrderFood";
 import NotFound from "./pages/NotFound";
 
@@ -23,6 +24,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/bmi-result" element={<BMIResult />} />
             <Route path="/diet-plan" element={<DietPlan />} />
+            <Route path="/diet-tracking" element={<DietTracking />} />
             <Route path="/order-food" element={<OrderFood />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
